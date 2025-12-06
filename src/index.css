@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary: #135bec;
+    --color-bg-dark: #101622;
+    --color-panel-dark: #111318;
+    --color-surface-dark: #181b21;
+    --color-border-dark: #282e39;
+    --color-text-secondary: #9da6b9;
+}
+
+:root {
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light dark;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    @apply bg-slate-50 text-slate-900;
+}
+
+.dark body {
+    @apply bg-[#101622] text-slate-200;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+}
+
+.bg-dot-pattern {
+    background-image: radial-gradient(#282e39 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-[#282e39] rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+}
